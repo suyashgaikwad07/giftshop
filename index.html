@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shri Gift House Admin Shop</title>
+  <meta name="description" content="Modern mobile responsive shop website for Shri Gift House with hidden admin photo upload." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{
+      --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);
+      --text-sm:clamp(.875rem,.8rem + .35vw,1rem);
+      --text-base:clamp(1rem,.95rem + .25vw,1.08rem);
+      --text-lg:clamp(1.125rem,1rem + .75vw,1.45rem);
+      --text-xl:clamp(1.5rem,1.2rem + 1.2vw,2.1rem);
+      --text-2xl:clamp(2.2rem,1.25rem + 2.6vw,3.8rem);
+      --space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;
+      --bg:#fbf8f4;--surface:#ffffff;--surface-2:#f6f0e8;--surface-3:#efe5d8;--border:#e5d9c8;
+      --text:#241b13;--muted:#6d6256;--faint:#9f9488;--primary:#23180f;--accent:#b37a37;--accent-2:#f0dfc6;--success:#1d8b51;--danger:#c34747;--inverse:#fffaf5;
+      --radius-sm:.65rem;--radius-md:1rem;--radius-lg:1.25rem;--radius-xl:1.6rem;--radius-full:999px;
+      --shadow-sm:0 4px 14px rgba(29,20,10,.06);--shadow-md:0 18px 45px rgba(29,20,10,.12);--shadow-lg:0 28px 70px rgba(29,20,10,.15);
+      --content:1180px;--font-display:'Cormorant Garamond',serif;--font-body:'Inter',sans-serif;--transition:180ms cubic-bezier(.16,1,.3,1)
+    }
+    [data-theme="dark"]{
+      --bg:#15120f;--surface:#1d1814;--surface-2:#251f1a;--surface-3:#30281f;--border:#40362b;
+      --text:#f5eee7;--muted:#c8bfb5;--faint:#988c7f;--primary:#fff7ef;--accent:#d6a66c;--accent-2:#3b3024;--success:#56c787;--danger:#e56c6c;--inverse:#15110d;
+      --shadow-sm:0 4px 14px rgba(0,0,0,.2);--shadow-md:0 18px 45px rgba(0,0,0,.28);--shadow-lg:0 28px 70px rgba(0,0,0,.35)
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);background:var(--bg);color:var(--text);line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    img,svg{display:block;max-width:100%}
+    button,input{font:inherit}
+    button{cursor:pointer;border:0;background:none}
+    .container{width:min(100% - 1.25rem,var(--content));margin-inline:auto}
+    .skip{position:absolute;left:1rem;top:-3rem;background:var(--primary);color:var(--inverse);padding:.75rem 1rem;border-radius:var(--radius-sm);z-index:100}
+    .skip:focus{top:1rem}
+    .topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:1rem 0}
+    .brand{display:flex;align-items:center;gap:.9rem}
+    .logo{width:52px;height:52px;border-radius:1rem;background:linear-gradient(145deg,var(--accent),#8e5d2d);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+    .brand h1{font-family:var(--font-display);font-size:1.7rem;line-height:1}
+    .brand p{font-size:var(--text-xs);color:var(--muted)}
+    .nav-links{display:flex;gap:.9rem;flex-wrap:wrap}
+    .nav-links a{font-size:var(--text-sm);color:var(--muted)}
+    .nav-actions{display:flex;align-items:center;gap:.65rem}
+    .theme-toggle,.admin-trigger{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow-sm)}
+    .admin-trigger{opacity:.18;transition:opacity var(--transition),transform var(--transition)}
+    .admin-trigger:hover,.admin-trigger:focus-visible{opacity:1;transform:translateY(-1px)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.9rem 1.15rem;border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:700;border:1px solid transparent;transition:all var(--transition)}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--primary);color:var(--inverse)}
+    .btn-secondary{background:var(--surface);border-color:var(--border)}
+    .btn-accent{background:var(--accent);color:#fff}
+    .btn-whatsapp{background:var(--success);color:#fff}
+    .btn-danger{background:var(--danger);color:#fff}
+    .hero{padding:clamp(3.5rem,8vw,6rem) 0;background:radial-gradient(circle at top right,color-mix(in srgb,var(--accent-2) 78%,transparent),transparent 36%),linear-gradient(180deg,var(--bg),var(--surface-2))}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:var(--space-8);align-items:center}
+    .pill{display:inline-flex;padding:.48rem .86rem;border-radius:var(--radius-full);border:1px solid var(--border);background:var(--surface);font-size:var(--text-xs);color:var(--muted);margin-bottom:var(--space-4)}
+    .hero h2{font-family:var(--font-display);font-size:var(--text-2xl);line-height:.95;max-width:11ch;margin-bottom:1rem;letter-spacing:-.03em}
+    .hero p{color:var(--muted);max-width:58ch;margin-bottom:1.2rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+    .stat{padding:1rem;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-sm)}
+    .stat strong{display:block;font-size:var(--text-lg)}
+    .stat span{font-size:var(--text-xs);color:var(--muted)}
+    .hero-card,.contact-box,.admin-panel,.gallery-card,.product-card,.category-card{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-sm);border-radius:var(--radius-xl)}
+    .hero-card{padding:var(--space-6);box-shadow:var(--shadow-lg)}
+    .offer-banner{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:1rem 1.1rem;border-radius:var(--radius-lg);background:linear-gradient(145deg,var(--accent-2),var(--surface));border:1px solid var(--border);margin-bottom:1rem}
+    .offer-banner strong{font-size:var(--text-lg)}
+    .offer-banner p,.mini-item span,.section-note,.contact-copy,.admin-note{color:var(--muted)}
+    .badge{display:inline-flex;padding:.38rem .68rem;border-radius:var(--radius-full);font-size:var(--text-xs);background:var(--accent-2);color:var(--text)}
+    .mini-list{display:grid;gap:.85rem}
+    .mini-item{display:flex;justify-content:space-between;gap:1rem;padding-bottom:.8rem;border-bottom:1px solid var(--border)}
+    .mini-item:last-child{border-bottom:0;padding-bottom:0}
+    section{padding:clamp(2.8rem,6vw,4.8rem) 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.35rem}
+    .section-head h3{font-family:var(--font-display);font-size:var(--text-xl)}
+    .section-head p{max-width:58ch;color:var(--muted)}
+    .categories,.products,.gallery-grid,.contact-grid,.admin-grid,.toy-subsections{display:grid;gap:1rem}
+    .categories,.products{grid-template-columns:repeat(3,1fr)}
+    .toy-subsections{grid-template-columns:1fr 1fr}
+    .category-card{padding:1.15rem;display:grid;gap:.7rem;background:linear-gradient(180deg,var(--surface),var(--surface-2))}
+    .category-icon{width:54px;height:54px;border-radius:1rem;background:var(--accent-2);display:grid;place-items:center;font-size:1.45rem}
+    .product-card{overflow:hidden}
+    .product-photo{aspect-ratio:4/4.1;background:linear-gradient(145deg,var(--surface-2),var(--surface-3));overflow:hidden;position:relative}
+    .product-photo img{width:100%;height:100%;object-fit:cover}
+    .product-content{padding:1rem;display:grid;gap:.7rem}
+    .product-meta{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+    .price{font-weight:800}
+    .gallery-grid{grid-template-columns:repeat(3,1fr)}
+    .gallery-card{overflow:hidden;position:relative}
+    .gallery-card img{width:100%;aspect-ratio:4/4.2;object-fit:cover;background:var(--surface-2)}
+    .gallery-body{padding:.9rem 1rem 1rem;display:grid;gap:.45rem}
+    .gallery-body h4{font-size:1rem}
+    .gallery-body p{font-size:var(--text-sm);color:var(--muted)}
+    .delete-btn{display:none;position:absolute;top:.7rem;right:.7rem;background:rgba(195,71,71,.95);color:#fff;padding:.55rem .7rem;border-radius:999px;font-size:.82rem;font-weight:700;box-shadow:var(--shadow-sm)}
+    body.admin-mode .delete-btn{display:inline-flex}
+    .toy-box,.admin-panel,.contact-box{padding:1.2rem}
+    .toy-box{border-radius:var(--radius-xl);background:linear-gradient(180deg,var(--surface),var(--surface-2));border:1px solid var(--border)}
+    .toy-box h4,.admin-panel h3{margin-bottom:.35rem}
+    .contact-grid{grid-template-columns:.9fr 1.1fr}
+    .contact-item{padding:1rem;border-radius:var(--radius-lg);background:var(--surface-2);border:1px solid var(--border);margin-bottom:.75rem}
+    .contact-item small{display:block;color:var(--faint);margin-bottom:.2rem}
+    .map{min-height:380px;border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-sm)}
+    iframe{width:100%;height:100%;min-height:380px;border:0}
+    .admin-wrap{display:none}
+    .admin-wrap.show{display:block}
+    .admin-grid{grid-template-columns:1fr 1fr}
+    .admin-panel h3{font-family:var(--font-display);font-size:var(--text-xl)}
+    .field{display:grid;gap:.4rem;margin-bottom:.9rem}
+    .field label{font-size:var(--text-sm);font-weight:700}
+    .input,.file-input{width:100%;padding:.95rem 1rem;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
+    .upload-box{padding:1rem;border-radius:var(--radius-lg);background:var(--surface-2);border:1px dashed var(--border);display:grid;gap:.75rem}
+    .status{margin-top:.75rem;font-size:var(--text-sm);font-weight:700;color:var(--success)}
+    .status.error{color:var(--danger)}
+    .hidden{display:none!important}
+    footer{padding:2rem 0 2.4rem;border-top:1px solid var(--border);color:var(--muted)}
+    .footer-grid{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    @media (max-width:1024px){
+      .hero-grid,.contact-grid,.admin-grid,.toy-subsections{grid-template-columns:1fr}
+      .categories,.products,.gallery-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:720px){
+      .nav{flex-direction:column;align-items:flex-start}
+      .nav-actions,.hero-actions{width:100%}
+      .hero-actions .btn,.nav-actions .btn{flex:1 1 100%}
+      .categories,.products,.gallery-grid,.stats{grid-template-columns:1fr}
+      .brand h1{font-size:1.55rem}
+      .admin-trigger{position:absolute;top:1rem;right:4rem}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7"/>
+            <path d="M2 7h20v5H2z"/>
+            <path d="M12 22V7"/>
+            <path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C10 2 12 7 12 7z"/>
+            <path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C14 2 12 7 12 7z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Shri Gift House</h1>
+          <p>Ladies, toys and home products • Shirur</p>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#categories">Categories</a>
+        <a href="#gallery">Latest photos</a>
+        <a href="#toys">Toys</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="tel:+919139013499">Call Shop</a>
+        <button class="admin-trigger" id="adminTrigger" aria-label="Admin login" title="Admin login">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 8.91 4.6H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c0 .66.39 1.25 1 1.51H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.39-1.51 1Z"/></svg>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Modern mobile shop theme with private admin upload</span>
+          <h2>Photo-first shopping website for your local store.</h2>
+          <p>Show ladies items, toys, and home products in a clean gallery style. Customers only see product photos, while the hidden admin icon opens your private panel to add or delete images.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#gallery">View Photos</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/919139013499?text=Hello%20Shri%20Gift%20House%2C%20please%20share%20latest%20product%20photos." target="_blank" rel="noopener noreferrer">WhatsApp Now</a>
+            <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=B.J.+Corner+Shirur+Pune" target="_blank" rel="noopener noreferrer">Visit Store</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>3</strong><span>Main sections added</span></div>
+            <div class="stat"><strong>Admin only</strong><span>Photo upload and delete</span></div>
+            <div class="stat"><strong>Mobile ready</strong><span>Easy to use from phone</span></div>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="offer-banner">
+            <div>
+              <strong>Store categories included</strong>
+              <p>Ladies, toys, and home product collections with a clean photo gallery.</p>
+            </div>
+            <span class="badge">Updated</span>
+          </div>
+          <div class="mini-list">
+            <div class="mini-item"><span>Ladies section</span><strong>Added</strong></div>
+            <div class="mini-item"><span>Toys section</span><strong>Girls + Boys</strong></div>
+            <div class="mini-item"><span>Home products</span><strong>Added</strong></div>
+            <div class="mini-item"><span>Hidden admin</span><strong>Ready</strong></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3>Shop sections</h3>
+            <p>Three main store sections are shown clearly so customers can browse quickly on mobile or desktop.</p>
+          </div>
+        </div>
+        <div class="categories">
+          <article class="category-card">
+            <div class="category-icon">👜</div>
+            <h4>Ladies</h4>
+            <p>Fashion accessories, bangles, jewellery sets, beauty items, and daily ladies essentials.</p>
+            <span class="badge">Ladies collection</span>
+          </article>
+          <article class="category-card">
+            <div class="category-icon">🧸</div>
+            <h4>Toys</h4>
+            <p>Separate toy browsing for girls and boys, making the product display easier and more organized.</p>
+            <span class="badge">Girls + boys</span>
+          </article>
+          <article class="category-card">
+            <div class="category-icon">🏠</div>
+            <h4>Home Products</h4>
+            <p>Useful household pieces, decor items, giftable home products, and small everyday essentials.</p>
+            <span class="badge">Home picks</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3>Latest product photos</h3>
+            <p>Customers only see the photo gallery. The delete buttons stay hidden unless you log in as admin.</p>
+          </div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+          <article class="gallery-card" data-category="Ladies">
+            <button class="delete-btn" type="button" data-delete>Delete</button>
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=80" alt="Ladies jewellery set displayed in elegant packaging" width="900" height="990" loading="lazy">
+            <div class="gallery-body">
+              <span class="badge">Ladies</span>
+              <h4>Jewellery gift set</h4>
+              <p>Elegant set for festive shopping and gift occasions.</p>
+            </div>
+          </article>
+          <article class="gallery-card" data-category="Girls Toys">
+            <button class="delete-btn" type="button" data-delete>Delete</button>
+            <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=900&q=80" alt="Colorful girls toy collection arranged on shelves" width="900" height="990" loading="lazy">
+            <div class="gallery-body">
+              <span class="badge">Girls toys</span>
+              <h4>Color play set</h4>
+              <p>Fun toys for gifting and playful everyday use.</p>
+            </div>
+          </article>
+          <article class="gallery-card" data-category="Boys Toys">
+            <button class="delete-btn" type="button" data-delete>Delete</button>
+            <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=900&q=80" alt="Boys toy cars displayed in a modern store setting" width="900" height="990" loading="lazy">
+            <div class="gallery-body">
+              <span class="badge">Boys toys</span>
+              <h4>Racing toy pack</h4>
+              <p>Popular toy choice for birthdays and return gifts.</p>
+            </div>
+          </article>
+          <article class="gallery-card" data-category="Home Products">
+            <button class="delete-btn" type="button" data-delete>Delete</button>
+            <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=900&q=80" alt="Decorative home product arranged on a modern table" width="900" height="990" loading="lazy">
+            <div class="gallery-body">
+              <span class="badge">Home products</span>
+              <h4>Decor accent piece</h4>
+              <p>Simple home item that also works as a thoughtful gift.</p>
+            </div>
+          </article>
+          <article class="gallery-card" data-category="Ladies">
+            <button class="delete-btn" type="button" data-delete>Delete</button>
+            <img src="https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=900&q=80" alt="Ladies accessories arranged neatly for store display" width="900" height="990" loading="lazy">
+            <div class="gallery-body">
+              <span class="badge">Ladies</span>
+              <h4>Style accessory combo</h4>
+              <p>Good for fashion gifting and quick purchase choices.</p>
+            </div>
+          </article>
+          <article class="gallery-card" data-category="Home Products">
+            <button class="delete-btn" type="button" data-delete>Delete</button>
+            <img src="https://images.unsplash.com/photo-1513161455079-7dc1de15ef3e?auto=format&fit=crop&w=900&q=80" alt="Gift-ready home products displayed in warm lighting" width="900" height="990" loading="lazy">
+            <div class="gallery-body">
+              <span class="badge">Home products</span>
+              <h4>Giftable home utility</h4>
+              <p>Useful item for local shoppers and festive buying.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="toys">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3>Toys section</h3>
+            <p>Toys are divided into two simple subsections so the store layout feels cleaner and easier to browse.</p>
+          </div>
+        </div>
+        <div class="toy-subsections">
+          <article class="toy-box">
+            <span class="badge">Girls toys</span>
+            <h4 style="margin-top:.7rem">Girls collection</h4>
+            <p class="section-note">Dolls, color kits, pretend play items, fun gifting toys, and cute accessories for children.</p>
+          </article>
+          <article class="toy-box">
+            <span class="badge">Boys toys</span>
+            <h4 style="margin-top:.7rem">Boys collection</h4>
+            <p class="section-note">Cars, games, action toys, small return gifts, and exciting play items for kids.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3>Quick preview</h3>
+            <p>These cards help show the three store departments in a modern shopping layout.</p>
+          </div>
+        </div>
+        <div class="products">
+          <article class="product-card">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80" alt="Ladies fashion accessories on display" width="900" height="900" loading="lazy"></div>
+            <div class="product-content"><span class="badge">Ladies</span><h4>Fashion collection</h4><div class="product-meta"><span class="price">New arrivals</span><a href="#gallery" class="btn btn-accent">See photos</a></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1558060370-d644479cb6f7?auto=format&fit=crop&w=900&q=80" alt="Toy products shown in a store style grid" width="900" height="900" loading="lazy"></div>
+            <div class="product-content"><span class="badge">Toys</span><h4>Girls and boys toys</h4><div class="product-meta"><span class="price">Kids choice</span><a href="#toys" class="btn btn-accent">View section</a></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&w=900&q=80" alt="Home products and decorative items in a modern setting" width="900" height="900" loading="lazy"></div>
+            <div class="product-content"><span class="badge">Home products</span><h4>Useful home picks</h4><div class="product-meta"><span class="price">Daily use</span><a href="#gallery" class="btn btn-accent">Browse</a></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-wrap" id="adminSection">
+      <div class="container admin-grid">
+        <div class="admin-panel" id="loginPanel">
+          <h3>Admin login</h3>
+          <p class="admin-note">Only the correct Gmail and password can open the upload section.</p>
+          <div class="field">
+            <label for="adminEmail">Gmail</label>
+            <input class="input" id="adminEmail" type="email" placeholder="Enter Gmail" autocomplete="username">
+          </div>
+          <div class="field">
+            <label for="adminPassword">Password</label>
+            <input class="input" id="adminPassword" type="password" placeholder="Enter password" autocomplete="current-password">
+          </div>
+          <button class="btn btn-primary" id="loginBtn" type="button">Login as admin</button>
+          <p class="status hidden" id="loginStatus"></p>
+        </div>
+
+        <div class="admin-panel hidden" id="uploadPanel">
+          <h3>Photo admin panel</h3>
+          <p class="admin-note">Upload images from your phone gallery, select category, and they will appear in the customer photo section.</p>
+          <div class="upload-box">
+            <div class="field">
+              <label for="photoTitle">Photo title</label>
+              <input class="input" id="photoTitle" type="text" placeholder="Example: New ladies necklace set">
+            </div>
+            <div class="field">
+              <label for="photoCategory">Category</label>
+              <select class="input" id="photoCategory">
+                <option value="Ladies">Ladies</option>
+                <option value="Girls toys">Girls toys</option>
+                <option value="Boys toys">Boys toys</option>
+                <option value="Home products">Home products</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="photoDesc">Short description</label>
+              <input class="input" id="photoDesc" type="text" placeholder="Example: Latest festive collection">
+            </div>
+            <div class="field">
+              <label for="photoUpload">Choose photo from gallery</label>
+              <input class="file-input" id="photoUpload" type="file" accept="image/*">
+            </div>
+            <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+              <button class="btn btn-accent" id="uploadBtn" type="button">Upload photo</button>
+              <button class="btn btn-secondary" id="logoutBtn" type="button">Logout</button>
+            </div>
+            <p class="status hidden" id="uploadStatus"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-box">
+          <div class="section-head" style="margin-bottom:1rem">
+            <div>
+              <h3>Visit or contact</h3>
+              <p class="contact-copy">Direct contact details for local shopping enquiries and directions.</p>
+            </div>
+          </div>
+          <div class="contact-item"><small>Shop name</small><strong>Shri Gift House and Ladies Shop</strong></div>
+          <div class="contact-item"><small>Address</small><strong>B.J. Corner, Shirur, Pune</strong></div>
+          <div class="contact-item"><small>Phone</small><strong><a href="tel:+919139013499">9139013499</a> / <a href="tel:+919421769101">9421769101</a></strong></div>
+          <div class="contact-item"><small>Timings</small><strong>10 AM to 9 PM</strong></div>
+          <div class="hero-actions" style="margin-top:1rem">
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=B.J.+Corner+Shirur+Pune" target="_blank" rel="noopener noreferrer">Open Map</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/919139013499?text=Hello%20Shri%20Gift%20House%2C%20please%20share%20latest%20items." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div class="map">
+          <iframe title="Map showing B.J. Corner Shirur Pune" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=B.J.%20Corner%20Shirur%20Pune&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Shri Gift House and Ladies Shop</strong>
+        <p>B.J. Corner, Shirur, Pune • Mobile responsive admin gallery theme</p>
+      </div>
+      <div>
+        <p><a href="tel:+919139013499">9139013499</a> • <a href="tel:+919421769101">9421769101</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeBtn = document.querySelector('[data-theme-toggle]');
+      const adminTrigger = document.getElementById('adminTrigger');
+      const adminSection = document.getElementById('adminSection');
+      const loginPanel = document.getElementById('loginPanel');
+      const uploadPanel = document.getElementById('uploadPanel');
+      const loginBtn = document.getElementById('loginBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const loginStatus = document.getElementById('loginStatus');
+      const uploadStatus = document.getElementById('uploadStatus');
+      const galleryGrid = document.getElementById('galleryGrid');
+      const uploadBtn = document.getElementById('uploadBtn');
+      const adminEmail = document.getElementById('adminEmail');
+      const adminPassword = document.getElementById('adminPassword');
+      const photoTitle = document.getElementById('photoTitle');
+      const photoCategory = document.getElementById('photoCategory');
+      const photoDesc = document.getElementById('photoDesc');
+      const photoUpload = document.getElementById('photoUpload');
+      const validEmail = 'Suyashtg11@gmail.com'.toLowerCase();
+      const validPassword = 'Gaikwad@0216';
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      let isAdmin = false;
+
+      root.setAttribute('data-theme', theme);
+
+      const drawTheme = () => {
+        if (!themeBtn) return;
+        themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        themeBtn.innerHTML = theme === 'dark'
+          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
+          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>';
+      };
+
+      const showStatus = (el, message, isError = false) => {
+        el.textContent = message;
+        el.classList.remove('hidden', 'error');
+        if (isError) el.classList.add('error');
+      };
+
+      const clearStatus = (...els) => els.forEach(el => el.classList.add('hidden'));
+
+      const setAdminMode = (enabled) => {
+        isAdmin = enabled;
+        document.body.classList.toggle('admin-mode', enabled);
+        loginPanel.classList.toggle('hidden', enabled);
+        uploadPanel.classList.toggle('hidden', !enabled);
+      };
+
+      adminTrigger?.addEventListener('click', () => {
+        adminSection.classList.toggle('show');
+        adminSection.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+
+      themeBtn?.addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        drawTheme();
+      });
+
+      loginBtn?.addEventListener('click', () => {
+        clearStatus(loginStatus, uploadStatus);
+        const emailValue = adminEmail.value.trim().toLowerCase();
+        const passwordValue = adminPassword.value;
+        if (emailValue === validEmail && passwordValue === validPassword) {
+          setAdminMode(true);
+          showStatus(loginStatus, 'Login successful. Admin mode is active.');
+        } else {
+          setAdminMode(false);
+          showStatus(loginStatus, 'Wrong Gmail or password.', true);
+        }
+      });
+
+      logoutBtn?.addEventListener('click', () => {
+        setAdminMode(false);
+        adminEmail.value = '';
+        adminPassword.value = '';
+        photoTitle.value = '';
+        photoDesc.value = '';
+        photoUpload.value = '';
+        showStatus(uploadStatus, 'Logged out successfully.');
+      });
+
+      uploadBtn?.addEventListener('click', () => {
+        clearStatus(uploadStatus);
+        if (!isAdmin) {
+          showStatus(uploadStatus, 'Please login as admin first.', true);
+          return;
+        }
+        const file = photoUpload.files && photoUpload.files[0];
+        const title = photoTitle.value.trim() || 'New product photo';
+        const desc = photoDesc.value.trim() || 'Latest product added from admin panel.';
+        const category = photoCategory.value;
+        if (!file) {
+          showStatus(uploadStatus, 'Please choose an image from your gallery.', true);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const card = document.createElement('article');
+          card.className = 'gallery-card';
+          card.innerHTML = `
+            <button class="delete-btn" type="button" data-delete>Delete</button>
+            <img src="${event.target.result}" alt="${title}" loading="lazy">
+            <div class="gallery-body">
+              <span class="badge">${category}</span>
+              <h4>${title}</h4>
+              <p>${desc}</p>
+            </div>`;
+          galleryGrid.prepend(card);
+          photoTitle.value = '';
+          photoDesc.value = '';
+          photoUpload.value = '';
+          showStatus(uploadStatus, 'Photo uploaded successfully.');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      galleryGrid?.addEventListener('click', (e) => {
+        const deleteBtn = e.target.closest('[data-delete]');
+        if (!deleteBtn || !isAdmin) return;
+        const card = deleteBtn.closest('.gallery-card');
+        card?.remove();
+      });
+
+      drawTheme();
+      setAdminMode(false);
+    })();
+  </script>
+</body>
+</html>
